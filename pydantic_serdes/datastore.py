@@ -129,7 +129,6 @@ class ModelsGlobalStore:
             PydanticSerdesSortedSet: the PydanticSerdesSortedSet containing the records
             that match the search_params.
         """
-        cls_name = self._get_cls_name(model_class)
 
         if search_params:
             return PydanticSerdesSortedSet(
