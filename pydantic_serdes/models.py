@@ -20,7 +20,7 @@ from pydantic_serdes.utils import convert_dict_to_hashabledict
 GLOBAL_CONFIGS = get_config()
 
 
-class PydanticSerdesBaseModel(BaseModel):
+class PydanticSerdesBaseModel():
     """A pydantic BaseModel class that provides the basic
     functionality for all pydantic-serdes Models classes.
 
