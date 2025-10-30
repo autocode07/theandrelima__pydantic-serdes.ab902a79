@@ -81,7 +81,6 @@ class ModelsGlobalStore:
             ModelAlreadyExists: if the model instance is already in the store
             and the `_err_on_duplicate` attribute is set to True.
         """
-        cls_name = self._get_cls_name(obj)
 
         if obj in self.records[cls_name] and obj._err_on_duplicate:
             raise ModelInstanceAlreadyExistsError(
