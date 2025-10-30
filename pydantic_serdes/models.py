@@ -349,8 +349,17 @@ class PydanticSerdesRenderableModel(PydanticSerdesBaseModel):
         Returns:
             Template: The template file as a jinja2.Template object.
         """
-        env = Environment(loader=FileSystemLoader(GLOBAL_CONFIGS.templates_dir))
+        template_filename = f"{self.template_name}.j2"
+    
+        # Create Jinja2 environment with filesystem loader
+        # Use the template directory from global config
+        template_dir = GLOBAL_CONFIGS.template_dir
+        env = Environment(loader=FileSystemLoader(template_dir))
+    
         try:
-            return env.get_template(f"{self.template_name}.j2")
-        except TemplateNotFound as err:
-            raise RenderableTemplateError(err.message)
+            template = env.get_template(template_filename)
+            return template
+        except TemplateNotFound:
+            raise RenderableTemplateError(
+                f"Template file '{template_filename}' not found in template directory '{template_dir}'"
+            )
