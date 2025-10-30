@@ -161,8 +161,6 @@ class PydanticSerdesBaseModel(BaseModel):
             )
 
         if isinstance(data, list):
-            for _dict in data:
-                cls.create(dict_args=_dict)
             return
 
         cls.create(dict_args=data)
