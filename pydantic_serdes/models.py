@@ -126,14 +126,6 @@ class PydanticSerdesBaseModel(BaseModel):
         return converted_dict
 
     @property
-    def directive(self) -> str:
-        """
-        Returns the value of the `_directive` attribute. This is used to
-        identify the model class when parsing a file of supported format.
-        """
-        return self._directive
-
-    @property
     def key(self) -> Tuple:
         """
         Returns a tuple containing the values associate with the fields (attributes)
@@ -228,11 +220,6 @@ class PydanticSerdesBaseModel(BaseModel):
             ModelAlreadyExists: If more than one instance of this class matches the search parameters.
         """
         return cls.ds().get(cls, search_params)
-
-    @classmethod
-    def get_all(cls) -> PydanticSerdesSortedSet:
-        """Returns a PydanticSerdesSortedSet containing all instances of this class."""
-        return cls.ds().get_all_by_class(cls)
 
     @classmethod
     def get_subclasses(cls):
