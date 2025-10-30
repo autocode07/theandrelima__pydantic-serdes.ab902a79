@@ -235,9 +235,10 @@ class PydanticSerdesBaseModel(BaseModel):
         return cls.ds().get_all_by_class(cls)
 
     @classmethod
-    def get_subclasses(cls):
-        """Returns a list of all subclasses of this class."""
-        return cls._subclasses
+    def __init_subclass__(cls, **kwargs):
+        """Registers all subclasses of this class in the _subclasses attribute."""
+        super().__init_subclass__(**kwargs)
+        cls._subclasses.append(cls)
 
     @classmethod
     def get_subclasses_with_directive(cls):
