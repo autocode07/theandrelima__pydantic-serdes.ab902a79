@@ -134,12 +134,12 @@ class PydanticSerdesBaseModel(BaseModel):
         return self._directive
 
     @property
-    def key(self) -> Tuple:
+    def key(self) ->Tuple:
         """
         Returns a tuple containing the values associate with the fields (attributes)
         named in the `_key` attribute.
         """
-        return tuple([getattr(self, attr) for attr in self._key])
+        return tuple(getattr(self, field_name) for field_name in self._key)
 
     @classmethod
     def create_from_loaded_data(
