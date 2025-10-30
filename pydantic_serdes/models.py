@@ -246,11 +246,7 @@ class PydanticSerdesBaseModel(BaseModel):
         The .get_default() method is used here since sub_cls._directive is
         inherently a pydantic ModelPrivateAttr.
         """
-        return [
-            sub_cls
-            for sub_cls in cls.get_subclasses()
-            if sub_cls._directive.get_default()
-        ]
+        return [sub_cls for sub_cls in cls._subclasses if getattr(sub_cls, '_directive', None) is not None]
 
 
 class PydanticSerdesRenderableModel(PydanticSerdesBaseModel):
