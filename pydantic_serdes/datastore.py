@@ -50,20 +50,14 @@ class ModelsGlobalStore:
             "Cannot directly assign to attribute 'records' of a ModelsGlobalStore object."
         )
 
-    def as_dict(self) -> Dict[str, Any]:
+    def as_dict(self) ->Dict[str, Any]:
         """
         Returns regular python dict version of the records attribute.
         This makes it more human-friendly, as well easier to serialize the
         records attribute to a file by using any of the dumper functions in
         the dumpers module.
         """
-
-        dump = {}
-
-        for key, value in self.records.items():
-            dump[key] = [record.model_dump() for record in value]
-
-        return dump
+        return {key: list(value) for key, value in self.records.items()}
 
     def save(self, obj: "PydanticSerdesBaseModel") -> None:
         """
